@@ -1,0 +1,118 @@
+Serverless Newsletter Subscription System – AWS
+
+Project Summary
+
+This project implements a serverless newsletter subscription workflow using AWS managed services.
+The application allows users to submit their email address through a web interface and receive immediate feedback from a backend API.
+
+The system focuses on input validation, API integration, and frontend-backend communication without maintaining any servers.
+
+
+System Architecture
+
+Components Used
+
+* Client (Browser) – User interface for email submission
+* Amazon API Gateway – Exposes REST endpoint
+* AWS Lambda – Backend logic execution
+* Amazon CloudWatch – Logging and monitoring
+
+High-Level Flow
+
+1. User opens the subscription page
+2. Email address is submitted from the browser
+3. API Gateway receives the request
+4. Lambda function validates the input
+5. Response is returned to the client
+6. Browser displays success or error message
+
+
+Frontend Responsibilities
+
+* Collect user email input
+* Send HTTP POST request to backend API
+* Handle API responses
+* Display messages dynamically to the user
+
+The frontend does not store data or perform business logic.
+
+Backend Responsibilities (AWS Lambda)
+
+* Parse incoming request data
+* Validate required fields (email)
+* Handle missing or invalid input
+* Return structured JSON responses
+* Enable CORS for browser compatibility
+* Log requests for debugging and monitoring
+
+
+CORS Handling
+
+Cross-Origin Resource Sharing (CORS) is configured to allow browser-based applications to communicate with the API securely.
+
+This prevents common browser issues such as blocked requests and preflight failures.
+
+Request & Response Behavior
+
+Valid Request
+
+* Email field present
+* Returns success message to client
+
+Invalid Request
+
+* Email field missing
+* Returns error message with appropriate HTTP status
+
+This ensures predictable and controlled API behavior.
+
+Observability & Debugging
+
+* All incoming requests are logged in Amazon CloudWatch
+* Logs help diagnose:
+
+  * API Gateway integration issues
+  * Payload format errors
+  * Frontend communication problems
+
+Current Limitations
+
+* Email addresses are not persisted
+* No confirmation email is sent
+* No duplicate check is implemented
+* No advanced email validation logic
+* No authentication or authorization
+
+Potential Enhancements
+
+* Persist subscriber data using Amazon DynamoDB
+* Send confirmation emails using Amazon SES
+* Add input validation and sanitization
+* Host frontend using Amazon S3
+* Protect API with throttling and authorization
+* Add monitoring alarms using CloudWatch Alarms
+
+Key Concepts Demonstrated
+
+* Serverless architecture
+* Event-driven execution
+* REST API integration
+* CORS management
+* Frontend-backend communication
+* Cloud logging and debugging
+
+Real-World Use Case
+
+This architecture is suitable for:
+
+* Newsletter subscriptions
+* Contact forms
+* Feedback collection systems
+* Lightweight API-driven web applications
+
+Conclusion
+
+This project demonstrates a scalable, cost-effective, and fully serverless solution for handling user input through a web interface.
+By leveraging AWS managed services, the application minimizes operational overhead while maintaining reliability and flexibility.
+
+
